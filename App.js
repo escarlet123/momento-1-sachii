@@ -137,7 +137,7 @@ function operarCajaCafeteria() {
 
   do {
     opcionCaja = prompt(
-      `Café Tostado Santiago - Promo del día: ${productoPromoDelDia}\n` +
+      `mr smoothy - Promo del día: ${productoPromoDelDia}\n` +
       "1. Registrar pedido\n2. Ver resumen del turno\n3. Cerrar caja"
     );
 
