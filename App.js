@@ -125,4 +125,44 @@ function registrarPedidoMostrador() {
 
 function mostrarResumenTurno() {
   const promedioPorPedido = calcularPromedioPedido(dineroRecaudadoTurno, pedidosAtendidosTurno);
-  
+  console.log("----- Resumen del turno -----");
+  console.log(`Pedidos atendidos: ${pedidosAtendidosTurno}`);
+  console.log(`Dinero recaudado: ${dineroRecaudadoTurno}`);
+  console.log(`Promedio por pedido: ${promedioPorPedido.toFixed(0)}`);
+  console.log(`Granos de fidelidad entregados: ${granosFidelidadTurno}`);
+}
+
+function operarCajaCafeteria() {
+  let opcionCaja;
+
+  do {
+    opcionCaja = prompt(
+      `Café Tostado Santiago - Promo del día: ${productoPromoDelDia}\n` +
+      "1. Registrar pedido\n2. Ver resumen del turno\n3. Cerrar caja"
+    );
+
+    switch (opcionCaja) {
+      case "1":
+        registrarPedidoMostrador();
+        break;
+      case "2":
+        mostrarResumenTurno();
+        break;
+      case "3":
+        break;
+      default:
+        console.log("Opción no válida. Elige 1, 2 o 3.");
+    }
+  } while (opcionCaja !== "3" && opcionCaja !== null);
+
+  mostrarResumenTurno();
+  console.log("Caja cerrada. ¡Buen turno!");
+}
+
+function iniciarJornadaCafeteria() {
+  if (validarAccesoCajaCafeteria()) {
+    operarCajaCafeteria();
+  }
+}
+
+iniciarJornadaCafeteria();
